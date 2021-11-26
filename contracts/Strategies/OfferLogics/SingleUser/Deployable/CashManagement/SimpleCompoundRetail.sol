@@ -28,7 +28,6 @@ contract SimpleCompoundRetail is CompoundLender {
     override
     returns (uint)
   {
-    console.log("BOOTING");
     uint missing = SingleUser.__get__(amount, order);
     if (missing > 0) {
       return super.__get__(missing, order);
