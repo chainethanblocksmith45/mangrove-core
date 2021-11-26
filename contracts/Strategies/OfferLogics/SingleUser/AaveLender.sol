@@ -13,7 +13,7 @@
 pragma solidity ^0.7.0;
 pragma abicoder v2;
 import "./SingleUser.sol";
-import "./AaveModule.sol";
+import "../AaveModule.sol";
 
 abstract contract AaveLender is SingleUser, AaveModule {
   /**************************************************************************/
@@ -35,6 +35,14 @@ abstract contract AaveLender is SingleUser, AaveModule {
     _enterMarkets(underlyings);
   }
 
+  function mint(
+    uint amount,
+    address token,
+    address onBehalf
+  ) external onlyAdmin {
+    _mint(amount, token, onBehalf);
+  }
+
   function __get__(uint amount, MgvLib.SingleOrder calldata order)
     internal
     virtual
@@ -44,12 +52,12 @@ abstract contract AaveLender is SingleUser, AaveModule {
     (
       uint redeemable, /*maxBorrowAfterRedeem*/
 
-    ) = maxGettableUnderlying(order.outbound_tkn, false);
+    ) = maxGettableUnderlying(order.outbound_tkn, false, address(this));
     if (amount > redeemable) {
       return amount; // give up if amount is not redeemable (anti flashloan manipulation of AAVE)
     }
 
-    if (aaveRedeem(amount, order) == 0) {
+    if (aaveRedeem(amount, address(this), order) == 0) {
       // amount was transfered to `this`
       return 0;
     }
@@ -66,10 +74,6 @@ abstract contract AaveLender is SingleUser, AaveModule {
     if (amount == 0) {
       return 0;
     }
-    return aaveMint(amount, order);
-  }
-
-  function mint(uint amount, address token) external onlyAdmin {
-    _mint(amount, token);
+    return aaveMint(amount, address(this), order);
   }
 }
