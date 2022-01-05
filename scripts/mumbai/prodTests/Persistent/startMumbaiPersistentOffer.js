@@ -52,7 +52,7 @@ async function main() {
   await fundTx.wait();
   const overrides = { gasLimit: 200000 };
   const volume = 1000;
-
+  const gasreq = 200000;
   for (const [base, baseInUSD, quote, quoteInUSD] of markets) {
     const makerAPI = await MgvAPI.MakerConnect({
       address: repostLogic.address,
@@ -75,6 +75,7 @@ async function main() {
       {
         wants: (volume + 10) / quoteInUSD,
         gives: volume / baseInUSD,
+        gasreq: gasreq,
       },
       overrides
     );
@@ -82,12 +83,21 @@ async function main() {
       {
         wants: (volume + 10) / baseInUSD,
         gives: volume / quoteInUSD,
+        gasreq: gasreq,
       },
       overrides
     );
     const market = await MgvAPI.market({ base: base, quote: quote });
-    await market.consoleAsks();
-    await market.consoleBids();
+    const filter = [
+      `id`,
+      `gasreq`,
+      `offer_gasbase`,
+      `maker`,
+      `price`,
+      `volume`,
+    ];
+    await market.consoleAsks(filter);
+    await market.consoleBids(filter);
   }
 }
 main()
