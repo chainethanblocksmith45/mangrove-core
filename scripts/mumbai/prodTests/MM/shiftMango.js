@@ -38,13 +38,17 @@ async function main() {
   ).connect(tester);
 
   MangoRaw = MangoRaw.connect(tester);
+  let Mango = await MgvAPI.offerLogic(
+    MangoRaw.address,
+    false
+  ).liquidityProvider({ base: baseName, quote: quoteName });
+  const admin = await Mango.logic.getAdmin();
   const amounts = new Array(Math.abs(shift));
   amounts.fill(
     MgvAPI.toUnits(default_amount, shift < 0 ? baseName : quoteName),
     0
   );
   const tx = await MangoRaw.set_shift(shift, shift < 0, amounts);
-  await MangoRaw.OFR_GASREQ();
   await tx.wait();
   console.log(
     `Mango (${baseName},${quoteName}) shifted of ${Math.abs(
