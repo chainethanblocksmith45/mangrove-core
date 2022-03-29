@@ -12,9 +12,9 @@
 
 pragma solidity ^0.8.10;
 pragma abicoder v2;
-import "../interfaces/Aave/ILendingPool.sol";
-import "../interfaces/Aave/ILendingPoolAddressesProvider.sol";
-import "../interfaces/Aave/IPriceOracleGetter.sol";
+import "../interfaces/aave/V2/ILendingPool.sol";
+import "../interfaces/aave/V2/ILendingPoolAddressesProvider.sol";
+import "../interfaces/aave/V2/IPriceOracleGetter.sol";
 import "../lib/Exponential.sol";
 import "../interfaces/IMangrove.sol";
 import "../interfaces/IEIP20.sol";
