@@ -16,7 +16,7 @@ import "../../AaveV3Trader.sol";
 contract AdvancedAaveRetail is AaveV3Trader {
   constructor(
     address addressesProvider,
-    address payable _MGV,
+    IMangrove _MGV,
     address admin
   )
     AaveV3Module(
