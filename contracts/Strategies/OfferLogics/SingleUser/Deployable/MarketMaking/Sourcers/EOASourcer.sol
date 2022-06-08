@@ -53,7 +53,7 @@ contract EOASourcer is ISourcer, AccessControlled {
     }
   }
 
-  function balance(IEIP20 token) external view returns (uint) {
+  function balance(IEIP20 token) external view override returns (uint) {
     return token.balanceOf(SOURCE);
   }
 }
