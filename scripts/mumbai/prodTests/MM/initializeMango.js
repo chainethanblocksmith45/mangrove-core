@@ -1,8 +1,9 @@
 const { ethers, network } = require("hardhat");
 const { Mangrove } = require("../../../../../mangrove.js");
+const { getProvider } = require("scripts/helper.js");
 
 async function main() {
-  const provider = new ethers.providers.WebSocketProvider(network.config.url); //ethers.getDefaultProvider(network.config.url);
+  const provider = getProvider();
 
   if (!process.env["MUMBAI_DEPLOYER_PRIVATE_KEY"]) {
     console.error("No deployer account defined");
@@ -168,6 +169,7 @@ async function main() {
 
     for (let i = 0; i < slices; i++) {
       const receipt = await MangoRaw.initialize(
+        true,
         NSLOTS / 2 - 1,
         offers_per_slice * i, // from
         offers_per_slice * (i + 1), // to
