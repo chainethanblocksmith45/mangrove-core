@@ -12,12 +12,14 @@
 pragma solidity ^0.8.10;
 pragma abicoder v2;
 
-import "../interfaces/IEIP20.sol";
+import {IERC20} from "mgv_src/MgvLib.sol";
+
+// TODO-foundry-merge explain what this contract does
 
 library TransferLib {
   // utils
   function transferToken(
-    IEIP20 token,
+    IERC20 token,
     address recipient,
     uint amount
   ) internal returns (bool) {
@@ -31,7 +33,7 @@ library TransferLib {
   }
 
   function transferTokenFrom(
-    IEIP20 token,
+    IERC20 token,
     address spender,
     address recipient,
     uint amount

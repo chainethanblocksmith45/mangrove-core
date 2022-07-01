@@ -13,6 +13,8 @@ pragma solidity ^0.8.10;
 pragma abicoder v2;
 import {AccessControlledStorage as ACS} from "./AccessControlledStorage.sol";
 
+// TODO-foundry-merge explain what this contract does
+
 contract AccessControlled {
   constructor(address admin_) {
     require(admin_ != address(0), "accessControlled/0xAdmin");
