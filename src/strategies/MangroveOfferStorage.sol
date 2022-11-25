@@ -19,10 +19,8 @@ import "mgv_src/strategies/interfaces/IOfferLogic.sol";
 library MangroveOfferStorage {
   /// @notice The layout of the storage.
   /// @param router the router to pull outbound tokens from contract's reserve to `this` and push inbound tokens to reserve.
-  /// @param reserves the addresses where offer makers are storing their liquidity.
   struct Layout {
     AbstractRouter router;
-    mapping(address => address) reserves;
   }
 
   /// @notice Gets the `MangroveOffer` storage from a fixed slot.
