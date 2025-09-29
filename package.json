@@ -53,7 +53,7 @@
     "pinst": "^3.0.0",
     "prettier": "^3.1.0",
     "rimraf": "^5.0.5",
-    "shelljs": "^0.8.4",
+    "shelljs": "^0.10.0",
     "solcco": ">=1.0.13",
     "solhint": "^4.0.0",
     "ts-node": "^10.9.2",
