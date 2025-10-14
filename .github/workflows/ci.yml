@@ -34,7 +34,7 @@ jobs:
       uses: mangrovedao/.github/.github/actions/changelog-updated@master
 
     - name: Yarn setup (caching yarn dependencies)
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v6
       with:
         cache: 'yarn'
         
